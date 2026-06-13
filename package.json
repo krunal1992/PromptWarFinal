@@ -1,0 +1,22 @@
+{
+  "name": "mindease",
+  "version": "1.0.0",
+  "description": "GenAI Student Mental Well-being Companion for Board and Entrance Exams",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.11.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

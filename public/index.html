@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MindEase - GenAI Powered student mental well-being companion for board exams and competitive entrance tests (NEET, JEE, UPSC, GATE, CAT). Analyze journals, chat with Aura, and manage stress.">
+  <title>MindEase - Exam Stress Companion & Well-being Tracker</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background decorative glowing orbs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Main Header -->
+    <header class="app-header">
+      <div class="logo-section">
+        <div class="logo-icon" aria-hidden="true">✦</div>
+        <div>
+          <h1>MindEase</h1>
+          <p class="subtitle">Your digital exam companion</p>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="header-controls">
+        <!-- Exam Focus Dropdown -->
+        <div class="control-group">
+          <label for="exam-selector" class="sr-only">Exam Focus</label>
+          <select id="exam-selector" title="Select your target exam" aria-label="Target Exam">
+            <option value="JEE">JEE (Engineering)</option>
+            <option value="NEET">NEET (Medical)</option>
+            <option value="UPSC">UPSC (Civil Services)</option>
+            <option value="CAT">CAT (Management)</option>
+            <option value="GATE">GATE (Postgrad)</option>
+            <option value="CUET">CUET (Undergrad)</option>
+            <option value="Board Exams">Board Exams (10th/12th)</option>
+            <option value="General Stress">General Entrance</option>
+          </select>
+        </div>
+
+        <!-- Streak Counter -->
+        <div class="streak-badge" id="streak-badge" title="Consecutive journaling days">
+          <span class="streak-icon">🔥</span>
+          <span class="streak-count" id="streak-count">0</span> Day Streak
+        </div>
+
+        <!-- Settings Button -->
+        <button id="btn-settings" class="icon-button" aria-label="Open settings" title="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="app-nav" aria-label="Main Navigation">
+      <button class="nav-tab active" data-tab="dashboard" id="tab-dashboard" aria-selected="true" role="tab">
+        <span class="tab-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-tab" data-tab="journal" id="tab-journal" aria-selected="false" role="tab">
+        <span class="tab-icon">✍️</span> Daily Journal
+      </button>
+      <button class="nav-tab" data-tab="chat" id="tab-chat" aria-selected="false" role="tab">
+        <span class="tab-icon">💬</span> Chat with Aura
+      </button>
+      <button class="nav-tab" data-tab="calm" id="tab-calm" aria-selected="false" role="tab">
+        <span class="tab-icon">🧘</span> Mindfulness Zone
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+      <!-- SECTION: DASHBOARD -->
+      <section id="sec-dashboard" class="tab-content active" role="tabpanel" aria-labelledby="tab-dashboard">
+        <div class="dashboard-grid">
+          <!-- Main Welcome Card -->
+          <div class="dashboard-card welcome-card">
+            <h2>Welcome Back, Champion! ✨</h2>
+            <p>Your target: <strong id="lbl-target-exam">JEE</strong> preparation. Today is another day of steps forward. Let's look after your mind while you chase your goals.</p>
+            <div class="exam-countdown" id="exam-countdown-container">
+              Days remaining: <span id="lbl-countdown">Calculating...</span>
+            </div>
+          </div>
+
+          <!-- Quick Mood Logger Card -->
+          <div class="dashboard-card mood-logger-card">
+            <h3>How is your mental state right now?</h3>
+            <p class="card-subtitle">Logging helps track stress patterns.</p>
+            <div class="mood-selectors" role="group" aria-label="Mood Rating Selector">
+              <button class="mood-btn" data-mood="1" aria-label="Extremely low or stressed">😢 <span class="mood-lbl">Low</span></button>
+              <button class="mood-btn" data-mood="2" aria-label="Anxious or overwhelmed">😰 <span class="mood-lbl">Stressed</span></button>
+              <button class="mood-btn" data-mood="3" aria-label="Neutral or tired">😐 <span class="mood-lbl">Tired</span></button>
+              <button class="mood-btn" data-mood="4" aria-label="Focused or calm">😌 <span class="mood-lbl">Calm</span></button>
+              <button class="mood-btn" data-mood="5" aria-label="Energetic or confident">🔥 <span class="mood-lbl">Ready</span></button>
+            </div>
+            <div class="mood-feedback-msg" id="mood-feedback-msg" aria-live="polite"></div>
+          </div>
+
+          <!-- Wellness Index Card -->
+          <div class="dashboard-card score-card">
+            <h3>Well-being Summary</h3>
+            <div class="score-display">
+              <div class="score-radial">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                  <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path id="progress-circle" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <text x="18" y="20.35" class="percentage" id="lbl-wellbeing-index">--</text>
+                </svg>
+              </div>
+              <div class="score-details">
+                <p><strong>Status:</strong> <span id="lbl-wellbeing-status">No data logged today</span></p>
+                <p>Based on your journals and mood trends.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stress Triggers Chart Card -->
+          <div class="dashboard-card chart-card">
+            <h3>Hidden Stress Triggers Detected</h3>
+            <p class="card-subtitle">AI-extracted factors affecting your focus.</p>
+            <div class="chart-container">
+              <canvas id="triggerChart" width="300" height="200" aria-label="Bar chart showing stress triggers" role="img"></canvas>
+              <div id="chart-fallback" class="chart-fallback">
+                <p>Create your first journal entry to analyze and visualize stressors.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Insights Card -->
+          <div class="dashboard-card insights-card">
+            <h3>AI Trend Analysis</h3>
+            <div class="insight-content" id="insight-content">
+              <p class="empty-state">Write daily journals to see long-term emotional patterns and weekly progress here.</p>
+            </div>
+          </div>
+
+          <!-- Coping Reminders Card -->
+          <div class="dashboard-card coping-reminders-card">
+            <h3>Quick Coping Reminders</h3>
+            <ul class="reminders-list" id="reminders-list">
+              <li>💧 Stay hydrated! Dehydration reduces mental stamina.</li>
+              <li>🚶 Take a 5-min walk for every 50 minutes of studying.</li>
+              <li>💨 Feeling overwhelmed? Jump to the <strong>Mindfulness Zone</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SECTION: DAILY JOURNAL -->
+      <section id="sec-journal" class="tab-content" role="tabpanel" aria-labelledby="tab-journal">
+        <div class="journal-layout">
+          <!-- Journal Editor -->
+          <div class="journal-editor-panel glass-panel">
+            <h2>Express Your Mind ✍️</h2>
+            <p class="section-subtitle">Vent freely. Talk about mock tests, revision, sleep, exam anxiety, or peer stress. Gemini will analyze your patterns, not judge you.</p>
+            
+            <div class="prompt-chips">
+              <button class="prompt-chip-btn" data-prompt="I am feeling overwhelmed by the massive syllabus backlog.">📚 Backlog stress</button>
+              <button class="prompt-chip-btn" data-prompt="My mock test scores dropped today and I feel like giving up.">📉 Test anxiety</button>
+              <button class="prompt-chip-btn" data-prompt="My parents are expecting a high rank and the pressure is eating me up.">👨‍👩‍👦 Parental expectations</button>
+              <button class="prompt-chip-btn" data-prompt="I can't sleep because of my constant racing thoughts.">😴 Insomnia / Tiredness</button>
+            </div>
+
+            <div class="journal-form-group">
+              <label for="txt-journal" class="sr-only">Write your journal entry here</label>
+              <textarea id="txt-journal" placeholder="How did your preparation go today? What are you feeling? Write anything..." aria-required="true"></textarea>
+            </div>
+
+            <div class="journal-footer">
+              <div class="mood-picker-inline">
+                <span>Rate today's mood:</span>
+                <div class="emoji-bar" role="group" aria-label="Journal Mood Picker">
+                  <button type="button" class="inline-mood-btn" data-val="1" aria-label="Very low">😢</button>
+                  <button type="button" class="inline-mood-btn" data-val="2" aria-label="Low/Stressed">😰</button>
+                  <button type="button" class="inline-mood-btn" data-val="3" aria-label="Ok/Neutral">😐</button>
+                  <button type="button" class="inline-mood-btn" data-val="4" aria-label="Good/Focused">😌</button>
+                  <button type="button" class="inline-mood-btn" data-val="5" aria-label="Great/Ready">🔥</button>
+                </div>
+              </div>
+              <button id="btn-analyze-journal" class="primary-btn">
+                <span class="btn-loader" id="journal-loader" aria-hidden="true"></span>
+                Analyze with GenAI
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Report View -->
+          <div class="journal-report-panel glass-panel" id="journal-report-panel">
+            <div class="report-empty" id="report-empty">
+              <span class="report-empty-icon">🧠</span>
+              <h3>Awaiting Daily Journal Analysis</h3>
+              <p>Type your thoughts on the left and tap 'Analyze' to uncover stress triggers and receive personalized coping exercises.</p>
+            </div>
+            
+            <div class="report-content hidden" id="report-content">
+              <div class="report-header">
+                <h2>GenAI Mind Scan Report</h2>
+                <span id="lbl-report-date" class="report-date">June 13, 2026</span>
+              </div>
+
+              <!-- Indicators row -->
+              <div class="report-indicators">
+                <div class="indicator-item">
+                  <span class="ind-lbl">Stress Level</span>
+                  <span class="ind-val text-red" id="lbl-report-stress">--/10</span>
+                </div>
+                <div class="indicator-item">
+                  <span class="ind-lbl">Burnout Risk</span>
+                  <span class="ind-val text-orange" id="lbl-report-burnout">--</span>
+                </div>
+              </div>
+
+              <!-- Mood assessment -->
+              <div class="report-card mood-assessment">
+                <h4>Emotional State</h4>
+                <p id="lbl-report-mood-analysis">Analyzing emotional cues...</p>
+              </div>
+
+              <!-- Stress Triggers -->
+              <div class="report-card triggers-list-card">
+                <h4>Primary Stressors</h4>
+                <div class="tag-cloud" id="report-triggers-cloud">
+                  <!-- Dynamic tags -->
+                </div>
+              </div>
+
+              <!-- Coping Strategies -->
+              <div class="report-card coping-strategies">
+                <h4>Tailored Coping Techniques</h4>
+                <ul class="coping-list" id="report-coping-list">
+                  <!-- Dynamic list -->
+                </ul>
+              </div>
+
+              <!-- Mindfulness Drill -->
+              <div class="report-card mindfulness-drill">
+                <div class="drill-header">
+                  <h4 id="lbl-drill-name">Mindfulness Exercise</h4>
+                  <span class="badge" id="lbl-drill-duration">3 min</span>
+                </div>
+                <ol class="drill-steps" id="report-drill-steps">
+                  <!-- Dynamic list -->
+                </ol>
+                <button class="calm-zone-redirect-btn" id="btn-use-drill">Practice this in Calm Zone</button>
+              </div>
+
+              <!-- Personalised Encouragement -->
+              <div class="report-card encouragement-card">
+                <h4>Compassionate Words</h4>
+                <p id="lbl-report-encouragement" class="italic-text">Words to keep you moving forward...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- SECTION: CHAT WITH AURA -->
+      <section id="sec-chat" class="tab-content" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="chat-layout glass-panel">
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div class="avatar">A</div>
+            <div>
+              <h3>Aura: Well-being Companion</h3>
+              <span class="status-indicator">Always Available (Empathetic AI)</span>
+            </div>
+          </div>
+
+          <!-- Chat History -->
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="message assistant">
+              <div class="message-bubble">
+                Hello! I am Aura, your mental well-being companion. 💜 Exam prep can be a rollercoaster of pressure, anxiety, and sleepless nights.
+                <br><br>
+                Whether you're stressed about a mock test score, struggling to focus on a subject, or just need to vent without judgment—I am here. How are you feeling today?
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions / Prompts -->
+          <div class="chat-suggestions">
+            <button class="chat-suggestion-btn">Mock test marks decreased 📉</button>
+            <button class="chat-suggestion-btn">Feel sleepy & unfocused 🥱</button>
+            <button class="chat-suggestion-btn">Parents are expecting too much 👨‍👩‍👦</button>
+            <button class="chat-suggestion-btn">JEE/NEET feels too hard for me 😞</button>
+          </div>
+
+          <!-- Input Panel -->
+          <form class="chat-input-panel" id="chat-form" action="#" onsubmit="return false;">
+            <label for="txt-chat-input" class="sr-only">Type your message to Aura</label>
+            <input type="text" id="txt-chat-input" placeholder="Vent, ask for coping methods, or talk to Aura..." autocomplete="off" aria-required="true">
+            <button type="submit" id="btn-send-chat" class="primary-btn chat-send-btn" aria-label="Send Message">
+              Send
+            </button>
+          </form>
+        </div>
+      </section>
+
+
+      <!-- SECTION: MINDFULNESS ZONE -->
+      <section id="sec-calm" class="tab-content" role="tabpanel" aria-labelledby="tab-calm">
+        <div class="calm-layout">
+          <!-- Breathing Visualizer Coach -->
+          <div class="calm-card breathing-card glass-panel">
+            <h2>Breathing Coach 🌬️</h2>
+            <p class="section-subtitle">Pace your breath to lower your heart rate and ease mock-test panic. Choose a pattern and follow the bubble.</p>
+
+            <div class="calm-controls">
+              <!-- Preset Selector -->
+              <div class="control-field">
+                <label for="breath-preset">Breathing Pattern:</label>
+                <select id="breath-preset">
+                  <option value="box">Box Breathing (4s In, 4s Hold, 4s Out, 4s Hold) - Clear Focus</option>
+                  <option value="478">4-7-8 Technique (4s In, 7s Hold, 8s Out) - Stress Reliever</option>
+                  <option value="relax">Slowing Down (4s In, 6s Out) - Anxiety Calm</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Breathing Sphere Display -->
+            <div class="breathing-display-area">
+              <div class="breathing-circle-wrapper">
+                <div class="breathing-circle" id="breathing-circle"></div>
+                <div class="breathing-subcircle"></div>
+              </div>
+              <div class="breathing-instruction" id="breathing-instruction">Resting</div>
+              <div class="breathing-timer" id="breathing-timer">00:00</div>
+            </div>
+
+            <div class="breathing-actions">
+              <button id="btn-toggle-breathing" class="primary-btn">Start Breathing Coach</button>
+            </div>
+          </div>
+
+          <!-- Ambient Sound Generator -->
+          <div class="calm-card audio-card glass-panel">
+            <h2>Ambient Soundscapes 🎵</h2>
+            <p class="section-subtitle">Synthesize relaxation audio directly inside your browser. Block out environmental noise and match your brain state.</p>
+
+            <div class="soundscape-grid">
+              <!-- Nature Wind -->
+              <div class="sound-row">
+                <div class="sound-info">
+                  <span class="sound-icon">🍃</span>
+                  <div>
+                    <h4>Soothing Forest Wind</h4>
+                    <span class="sound-desc">Real-time synthesized breeze</span>
+                  </div>
+                </div>
+                <button class="sound-toggle-btn" id="btn-sound-wind">Play</button>
+                <label for="vol-wind" class="sr-only">Forest Wind Volume</label>
+                <input type="range" id="vol-wind" class="sound-volume" min="0" max="100" value="50" aria-label="Wind Volume">
+              </div>
+
+              <!-- Ocean Waves -->
+              <div class="sound-row">
+                <div class="sound-info">
+                  <span class="sound-icon">🌊</span>
+                  <div>
+                    <h4>Ocean Tide Waves</h4>
+                    <span class="sound-desc">Synthesized wave rolling cycle</span>
+                  </div>
+                </div>
+                <button class="sound-toggle-btn" id="btn-sound-waves">Play</button>
+                <label for="vol-waves" class="sr-only">Ocean Waves Volume</label>
+                <input type="range" id="vol-waves" class="sound-volume" min="0" max="100" value="50" aria-label="Waves Volume">
+              </div>
+
+              <!-- Theta Binaural Beats -->
+              <div class="sound-row">
+                <div class="sound-info">
+                  <span class="sound-icon">🧠</span>
+                  <div>
+                    <h4>Theta Focus Wave (4Hz)</h4>
+                    <span class="sound-desc">Binaural beats for deep study state</span>
+                  </div>
+                </div>
+                <button class="sound-toggle-btn" id="btn-sound-theta">Play</button>
+                <label for="vol-theta" class="sr-only">Theta Waves Volume</label>
+                <input type="range" id="vol-theta" class="sound-volume" min="0" max="100" value="30" aria-label="Theta Volume">
+              </div>
+
+              <!-- Soft Drone Chord -->
+              <div class="sound-row">
+                <div class="sound-info">
+                  <span class="sound-icon">🎹</span>
+                  <div>
+                    <h4>Zen Meditative Drone</h4>
+                    <span class="sound-desc">Resonant chords for anxiety release</span>
+                  </div>
+                </div>
+                <button class="sound-toggle-btn" id="btn-sound-zen">Play</button>
+                <label for="vol-zen" class="sr-only">Zen Chords Volume</label>
+                <input type="range" id="vol-zen" class="sound-volume" min="0" max="100" value="40" aria-label="Zen Volume">
+              </div>
+            </div>
+
+            <div class="audio-warning-notice">
+              <p>⚠️ Sounds are created live using the <strong>Web Audio API</strong>. Adjust headphone volume carefully.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer copyright info -->
+    <footer class="app-footer">
+      <p>&copy; 2026 MindEase Student Well-being Companion. Prioritize your peace of mind.</p>
+      <p class="disclaimer">Disclaimer: MindEase AI provides supportive wellness tools. It is not a clinical medical device. If in distress, consult a certified counselor or dial local crisis helplines.</p>
+    </footer>
+  </div>
+
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">MindEase Settings</h2>
+        <button id="btn-close-settings" class="close-btn" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="settings-form" action="#" onsubmit="return false;">
+          <!-- Custom Exam Date -->
+          <div class="form-field">
+            <label for="settings-exam-date">Target Exam Date:</label>
+            <input type="date" id="settings-exam-date" value="2027-05-01">
+            <p class="field-hint">Used for the countdown calendar on the dashboard.</p>
+          </div>
+
+          <!-- Client-Side API Key fallback -->
+          <div class="form-field">
+            <label for="settings-api-key">Gemini API Key (Local Browser Fallback):</label>
+            <input type="password" id="settings-api-key" placeholder="AIStudio Key (AIzaSy...)">
+            <p class="field-hint">Your API Key is saved locally in your own browser's secure memory (`localStorage`) and never leaves your device unless sent directly to Google APIs. Required if the server doesn't have a configured environment variable.</p>
+          </div>
+
+          <!-- Reset Data Option -->
+          <div class="danger-zone">
+            <h4>Danger Zone</h4>
+            <p>Clear all local well-being stats, daily logs, and chat threads. This cannot be undone.</p>
+            <button type="button" class="danger-btn" id="btn-reset-data">Clear All Local Data</button>
+          </div>
+          
+          <div class="modal-footer">
+            <button type="submit" class="primary-btn" id="btn-save-settings">Save Configurations</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script references -->
+  <script src="js/api.js"></script>
+  <script src="js/mindfulness.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

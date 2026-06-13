@@ -1,0 +1,9 @@
+# Dependency directories
+node_modules/
+
+# Local configuration/secrets
+.env
+
+# OS-generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+# Netlify Configuration File
+
+[build]
+  # Folder containing the static assets (HTML, CSS, JS) to publish
+  publish = "public"
+  
+  # Directory where Netlify serverless functions are located
+  functions = "netlify/functions"
+
+# Redirects all frontend API calls to Netlify Functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
